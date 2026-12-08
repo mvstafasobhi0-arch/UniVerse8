@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{if(localStorage.getItem("uv_lang")==="ar"){var p=location.pathname.split("/").pop()||"landing.html";location.replace("../"+p);}}catch(e){}})();</script>
+<title>UniVerse LMS | UniVerse University</title>
+<meta name="description" content="UniVerse LMS: the learning management system - courses, assignments, quizzes, grades and attendance.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="UniVerse LMS | UniVerse University">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --crimson:#463129;--crimson-deep:#47322a;--crimson-soft:#f6f2f1;
+  --ink:#312521;--ink2:#644b42;--muted:#846458;--line:#eee7dc;--line2:#f3eee7;
+  --paper:#fff;--sand:#f9f6f2;--gold:#c9a227;--blue:#75584e;--teal:#1d6444;
+  --sh:0 1px 2px rgba(32,32,32,.05),0 6px 20px rgba(32,32,32,.05);
+  --sh-lg:0 2px 6px rgba(32,32,32,.06),0 18px 44px rgba(32,32,32,.1);
+}
+@font-face{font-family:"UVArabic";src:url(assets/fonts/PlexArabic-600.woff2) format("woff2");
+  font-weight:600;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Tahoma,sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.8}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,h5{font-family:"UVArabic",Tahoma,sans-serif;font-weight:600;line-height:1.35}
+.latin{font-family:Arial,Helvetica,sans-serif;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:2px;border-radius:6px}
+
+/* ---- system bar: this is a separate system, not the marketing site ---- */
+.sys{background:var(--ink);color:#f6f2f1}
+.sys .wrap{display:flex;align-items:center;gap:16px;height:54px}
+.lock{display:flex;align-items:baseline;gap:10px;min-width:0}
+.lock b{font:800 17px Arial;letter-spacing:-.4px;color:#fff;white-space:nowrap}
+.lock b em{font-style:normal;color:var(--gold)}
+.lock span{font-size:11.5px;color:rgba(246,242,241,.62);white-space:nowrap}
+.sys .rt{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.sys .term{font-size:11px;color:rgba(246,242,241,.62);padding:5px 10px;border:1px solid rgba(246,242,241,.18);border-radius:999px;white-space:nowrap}
+.bell{position:relative;width:32px;height:32px;border-radius:9px;border:1px solid rgba(246,242,241,.18);
+  display:grid;place-items:center;color:#f6f2f1;background:none;cursor:pointer;transition:.15s}
+.bell:hover{background:rgba(246,242,241,.1)}
+.bell i{position:absolute;top:-5px;inset-inline-end:-5px;min-width:16px;height:16px;border-radius:999px;
+  background:var(--gold);color:#312521;font:700 10px/16px Arial;text-align:center;padding:0 4px;font-style:normal}
+.who{display:flex;align-items:center;gap:9px;padding:4px 10px 4px 4px;border-radius:999px;
+  border:1px solid rgba(246,242,241,.18);cursor:pointer;background:none;color:inherit;transition:.15s}
+.who:hover{background:rgba(246,242,241,.1)}
+.who b{font-size:12px;font-weight:700;color:#f6f2f1;white-space:nowrap}
+.who span{font-size:10.5px;color:rgba(246,242,241,.55);display:block;line-height:1.4}
+.who .id{font-family:Arial;font-variant-numeric:tabular-nums}
+
+/* ---- horizontal navbar (replaces the old sidebar) ---- */
+.lnav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.lnav .wrap{display:flex;align-items:stretch;gap:2px;min-height:52px;flex-wrap:wrap}
+.lnav a{display:inline-flex;align-items:center;gap:7px;padding:0 15px;font-size:13px;font-weight:700;
+  color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s;white-space:nowrap}
+.lnav a:hover{color:var(--crimson);background:var(--crimson-soft)}
+.lnav a.on{color:var(--crimson);border-bottom-color:var(--crimson)}
+.lnav a .bdg{font:700 10px/1 Arial;background:var(--crimson);color:#fff;border-radius:999px;padding:3px 5px}
+.lnav a.on .bdg{background:var(--crimson)}
+
+/* ---- page head ---- */
+.head{border-bottom:1px solid var(--line);background:var(--sand)}
+.head .wrap{padding:22px 32px 20px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.head h1{font-size:27px;letter-spacing:-.2px}
+.head .sub{margin-top:3px;font-size:12.5px;color:var(--muted)}
+.head .side{margin-inline-start:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;white-space:nowrap}
+.chip b{color:var(--crimson)}
+
+/* ---- layout ---- */
+main{padding:0}
+.pnl{padding-bottom:64px}
+#p-dash{padding-bottom:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:22px}
+.blk{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.blk>h3{font-size:14px;padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.blk>h3 small{margin-inline-start:auto;font-size:11px;font-weight:600;color:var(--muted);font-family:Tahoma}
+.blk .bd{padding:16px 18px}
+.blk .bd.tight{padding:0}
+
+/* ---- due-now lead ---- */
+.due{display:flex;flex-direction:column}
+.due a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:13px 18px;border-bottom:1px solid var(--line2);transition:.15s}
+.due a:last-child{border-bottom:0}
+.due a:hover{background:var(--sand)}
+.due .when{text-align:center;border-inline-end:1px solid var(--line);padding-inline-end:10px}
+.due .when b{display:block;font:800 17px/1.1 Arial;color:var(--crimson);font-variant-numeric:tabular-nums}
+.due .when span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.due .what b{display:block;font-size:13.5px;font-weight:700}
+.due .what span{font-size:11.5px;color:var(--muted)}
+
+/* ---- course cards ---- */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cc{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:var(--paper);transition:.15s;cursor:pointer;text-align:start;font:inherit;color:inherit}
+.cc:hover{border-color:#d9cec0;box-shadow:var(--sh);transform:translateY(-1px)}
+.cc .top{display:flex;align-items:center;gap:9px}
+.code{font:700 11px/1 Arial;direction:ltr;letter-spacing:.4px;color:var(--crimson);background:var(--crimson-soft);
+  border:1px solid #ecdfdc;border-radius:6px;padding:5px 7px;font-variant-numeric:tabular-nums}
+.cc .un{margin-inline-start:auto;font:700 10px/1 Arial;background:var(--crimson);color:#fff;border-radius:999px;padding:3px 6px}
+.cc h4{font-size:14px;margin-top:9px}
+.cc .mt{font-size:11px;color:var(--muted);margin-top:2px}
+.bar{height:3px;background:var(--line2);border-radius:2px;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--crimson);border-radius:2px}
+.cc .ft{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;gap:8px}
+.cc.off{border-style:dashed;background:var(--sand);cursor:default}
+.cc.off:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.cc.off .code{color:var(--muted);background:var(--paper);border-color:var(--line)}
+.cc.off h4{color:var(--ink2)}
+.cc.off .nt{font-size:11.5px;color:var(--ink2);margin-top:8px;line-height:1.7}
+.cc{display:flex;flex-direction:column}
+.cc .bar{margin-top:12px}
+.cc .ft{margin-top:auto}
+.rule-amber{height:3px;background:var(--gold);border-radius:2px;margin-top:11px}
+.cdet{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.cdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+  border-bottom:1px solid var(--line);background:var(--sand)}
+.cdh b{font-size:14.5px}
+.cdh .mt{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.cdh .cdun{font:700 10px/1 Arial;background:var(--crimson);color:#fff;border-radius:999px;padding:3px 7px}
+.cdh .cdhint{font-size:10.5px;color:var(--muted)}
+.cc{display:flex!important;flex-direction:column;justify-content:flex-start!important}
+.cc .bar{margin-top:12px!important}
+.cc .ft{margin-top:auto!important}
+.cgrid{align-items:start}
+
+/* ---- lists ---- */
+.li{display:flex;gap:11px;padding:12px 18px;border-bottom:1px solid var(--line2)}
+.li:last-child{border-bottom:0}
+.li .dot{width:6px;height:6px;border-radius:50%;background:var(--crimson);margin-top:8px;flex:0 0 auto}
+.li .tx b{display:block;font-size:12.5px;font-weight:700}
+.li .tx p{font-size:11.5px;color:var(--ink2);line-height:1.7}
+.li .tx .mt{font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* ---- tables ---- */
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;font-weight:700;color:var(--muted);text-align:start;padding:10px 14px;
+  border-bottom:1px solid var(--line);background:var(--sand);white-space:nowrap}
+td{font-size:12.5px;padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--sand)}
+td.h{font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.ok{background:#eaf3ee;color:#1d6444}
+.st.due{background:#fdf4e0;color:#8a6414}
+.st.late{background:#f7ecea;color:#8a3a2a}
+.st.draft{background:var(--line2);color:var(--ink2)}
+.st.open{background:#f1eef0;color:#5a3f52}
+.wbar{display:inline-block;min-width:44px;text-align:end;font-variant-numeric:tabular-nums;color:var(--ink2)}
+
+/* ---- detail rows (course view) ---- */
+.sec{padding:0 18px 6px}
+.sec h5{font-size:12px;color:var(--muted);padding:14px 0 8px;border-bottom:1px solid var(--line);letter-spacing:.2px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.it:last-child{border-bottom:0}
+.it .tick{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;
+  font-size:10px;color:transparent;font-family:Arial}
+.it.done .tick{background:var(--teal);border-color:var(--teal);color:#fff}
+.it .nm b{font-size:12.5px;font-weight:700;display:block}
+.it .nm span{font-size:11px;color:var(--muted)}
+.it .k{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap}
+
+/* ---- grade breakdown ---- */
+.gb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gcard .hd{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--sand)}
+.gcard .hd b{font-size:12.5px}
+.gcard .hd .tot{margin-inline-start:auto;font:700 12px Arial;direction:ltr;font-variant-numeric:tabular-nums;color:var(--crimson)}
+.gcard .rw{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:8px 14px;border-bottom:1px solid var(--line2)}
+.gcard .rw:last-child{border-bottom:0}
+.gcard .rw span:last-child{font-family:Arial;direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.gcard .rw.sum{background:var(--sand);font-weight:700}
+.gcard .rw.sum span:last-child{color:var(--crimson)}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:9px 16px;font-size:12px;font-weight:700;
+  border:1.5px solid transparent;transition:.15s;cursor:pointer;font-family:Tahoma}
+.btn-fill{background:var(--crimson);color:#fff}
+.btn-fill:hover{background:var(--crimson-deep)}
+.btn-line{border-color:var(--line);color:var(--ink2);background:var(--paper)}
+.btn-line:hover{border-color:var(--crimson);color:var(--crimson);background:var(--crimson-soft)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---- footer strip ---- */
+.sfoot{border-top:1px solid rgba(246,242,241,.12);background:#241a17;font-size:11px;color:rgba(246,242,241,.5)}
+.sfoot a{color:rgba(246,242,241,.62)}
+.sfoot a:hover{color:#fff}
+.sfoot .chip{background:rgba(246,242,241,.08);border-color:rgba(246,242,241,.2);color:#f6f2f1}
+.sfoot .wrap{display:flex;gap:18px;align-items:center;padding:16px 32px;flex-wrap:wrap}
+.sfoot .wrap a:hover{color:var(--crimson)}
+.sfoot .rt{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap}
+
+.pnl{display:none}
+.pnl.on{display:block}
+.mt14{margin-top:14px}
+.mt22{margin-top:22px}
+.hint{font-size:11px;color:var(--muted)}
+
+/* ===== dashboard: one idea, one rail, one lifted sheet ===== */
+body{background:#241a17}
+.lnav{background:#241a17;border-bottom:1px solid rgba(246,242,241,.13)}
+.lnav a{color:rgba(246,242,241,.7)}
+.lnav a:hover{color:#fff;background:rgba(246,242,241,.09)}
+.lnav a.on{color:#fff;border-bottom-color:var(--gold)}
+.lnav a .bdg{background:var(--gold);color:#241a17}
+.lnav a.on .bdg{background:var(--gold)}
+.dhero{background:#241a17;color:#f6f2f1;padding:30px 0 96px}
+.dhero .kick{font-size:11px;color:rgba(246,242,241,.45);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dhero .kick i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:inline-block}
+.dhero h1{font-size:21px;color:#fff;margin-top:10px}
+.drail{display:grid;grid-template-columns:1.95fr repeat(4,minmax(0,1fr));margin-top:26px;
+  border-top:1px solid rgba(246,242,241,.15);border-bottom:1px solid rgba(246,242,241,.15)}
+.drail>a{display:block;padding:26px 20px 28px;border-inline-start:1px solid rgba(246,242,241,.1);transition:.18s}
+.drail>a:first-child{border-inline-start:0;padding-inline-start:0}
+.drail>a:hover{background:rgba(246,242,241,.055)}
+.dr-main .fig{display:flex;align-items:baseline;gap:12px}
+.dr-main .fig b{font:700 56px/1 Arial;letter-spacing:-2px;color:#fff;font-variant-numeric:tabular-nums}
+.dr-main .fig span{font-size:12.5px;font-weight:700;color:var(--gold)}
+.dr-main .k{display:block;margin-top:16px;font-size:11px;color:rgba(246,242,241,.5)}
+.dr-main .t{display:block;margin-top:4px;font-family:"UVArabic",Tahoma,sans-serif;font-size:26px;line-height:1.28;color:#fff}
+.dr-main .m{display:block;margin-top:9px;font-size:13px;color:rgba(246,242,241,.66)}
+.dr-cell .d{font-size:10.5px;color:rgba(246,242,241,.5)}
+.dr-cell .t{display:block;margin-top:8px;font-size:13px;font-weight:700;line-height:1.55;color:#f6f2f1}
+.dr-cell .m{display:block;margin-top:7px;font-size:11.5px;color:rgba(246,242,241,.58);line-height:1.65}
+.dr-pill{display:inline-block;margin-top:14px;font-size:10px;font-weight:700;color:var(--gold);
+  border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:3px 9px}
+.dsheet{background:#fbf8f4;border-radius:26px 26px 0 0;margin-top:-66px;
+  box-shadow:0 -26px 50px -20px rgba(0,0,0,.55);position:relative}
+.dsheet .wrap{padding:38px 32px 44px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.dsec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(49,37,33,.05),0 16px 34px -24px rgba(49,37,33,.4)}
+.dsec h3{font-size:11.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dsec h3 small{margin-inline-start:auto;font-weight:600;font-size:10.5px}
+.dc{display:grid;grid-template-columns:auto minmax(0,1fr) 104px auto;gap:16px;align-items:center;
+  padding:14px 10px;margin:0 -10px;border-bottom:1px solid var(--line2);border-radius:10px;
+  transition:.15s;cursor:pointer;text-align:start;font:inherit;color:inherit;background:none;width:calc(100% + 20px)}
+.dc:hover{background:var(--sand)}
+.dc:last-child{border-bottom:0}
+.dc .nm b{display:block;font-size:13.5px;font-weight:700}
+.dc .nm span{font-size:11px;color:var(--muted)}
+.dc .bar{margin-top:0}
+.dc .pct{font:700 12px Arial;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:52px;text-align:end}
+.dc .pct em{display:block;font:700 9.5px/1.6 Tahoma;color:var(--crimson);font-style:normal;font-variant-numeric:normal}
+
+.dc.off{grid-template-columns:auto minmax(0,1fr) auto;border:1px dashed var(--line);border-radius:10px;
+  margin-top:12px;padding:14px 12px;cursor:default;width:100%}
+.dc.off:hover{background:none}
+.dc.off .nm b{color:var(--ink2)}
+.dc.off .note{font-size:11.5px;color:var(--ink2)}
+.dan{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.dan:last-child{border-bottom:0}
+.dan .dt{font-size:10px;color:var(--muted);white-space:nowrap;padding-top:4px;min-width:58px}
+.dan .tx b{display:block;font-size:12.5px;font-weight:700;line-height:1.6}
+.dan .tx span{font-size:10.5px;color:var(--muted)}
+.dstats{display:flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.dstats div{flex:1 1 0;min-width:130px;padding-inline-start:20px;border-inline-start:1px solid var(--line2);
+  display:flex;flex-direction:column;align-items:flex-start;text-align:start}
+.dstats div:first-child{padding-inline-start:0;border-inline-start:0}
+.dstats b{font:700 16px/1.25 Arial;color:var(--ink);font-variant-numeric:tabular-nums}
+.dstats span{font-size:11px;color:var(--muted);margin-top:3px}
+.due-by{display:block;font-size:11px;color:rgba(246,242,241,.5)}
+
+@media (max-width:1024px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cgrid,.gb{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 16px}
+  .sys .wrap{height:54px;padding:0 14px;gap:8px;flex-wrap:nowrap}
+  .lock b{font-size:14px}
+  .lock span{display:none}
+  .sys .rt{margin-inline-start:auto;width:auto;justify-content:flex-end;gap:8px;flex-wrap:nowrap}
+  .sys .term{display:none}
+  .who{padding:3px 9px 3px 3px}
+  .who b{font-size:11px}
+  .who .id{display:block;font-size:10px}
+  .bell{width:28px;height:28px}
+  .lnav .wrap{padding:6px 10px;gap:4px;min-height:0}
+  .lnav a{font-size:11px;padding:0 9px;min-height:34px;border-bottom:0;border-radius:8px;margin-bottom:0}
+  .lnav a.on{background:var(--crimson-soft);border-bottom:0;box-shadow:inset 0 -2px 0 var(--crimson)}
+  .head .wrap{padding:16px 16px 14px}
+  .head h1{font-size:21px}
+  .head .side{margin-inline-start:0;width:100%}
+  main{padding:16px 0 40px}
+  .blk>h3{padding:13px 14px}
+  .blk .bd{padding:13px 14px}
+  .due a{grid-template-columns:54px minmax(0,1fr);gap:10px;padding:12px 14px}
+  .due a .st{grid-column:2;justify-self:start}
+  .li{padding:11px 14px}
+  .sec{padding:0 14px 4px}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line2);padding:10px 14px}
+  tbody tr:last-child{border-bottom:0}
+  td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+  td::before{content:attr(data-l);font-size:10.5px;color:var(--muted);font-weight:700;flex:0 0 auto}
+  td.h,td .wbar{text-align:end}
+  .gb{gap:12px}
+  .sfoot .wrap{padding:14px 16px;gap:10px}
+  .sfoot .rt{margin-inline-start:0;width:100%}
+}
+.dr-cell .d em{font-style:normal;color:rgba(246,242,241,.38);margin-inline-start:8px}
+.dr-cell .st{margin-top:11px;display:inline-block;font-size:9.5px;font-weight:700;border-radius:999px;
+  padding:2px 8px;border:1px solid rgba(246,242,241,.2);color:rgba(246,242,241,.72);background:none}
+.dr-cell .st.ok{border-color:rgba(29,100,68,.95);color:#93d3b3}
+.dr-cell .st.draft{border-color:rgba(246,242,241,.22);color:rgba(246,242,241,.58)}
+.dr-cell .st.sched{border-color:rgba(201,162,39,.5);color:#e3c76d}
+.dgate{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:linear-gradient(180deg,#fdf4e4,#fbefdb);border:1px solid rgba(176,124,28,.26);
+  border-radius:14px;padding:18px 20px;margin-bottom:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 30px -24px rgba(120,80,20,.85)}
+.dgate .lk{flex:0 0 26px;width:26px;height:26px;color:#9a6a13}
+.dgate .lk svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;display:block}
+.dgate .gs{font-size:14px;font-weight:600;line-height:1.6;color:#5f430f;flex:1 1 320px;min-width:0}
+.dgate .gs .fig{font:700 30px/1 Arial;color:#3a2705;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.dgate .gs .u{font-size:11px;font-weight:700;color:#8a6414}
+.dgate .gdl{font-size:12px;color:#8a6a33;white-space:nowrap}
+.dgate .ggo{font-size:11px;font-weight:700;color:#8a5c0c;white-space:nowrap;
+  border-bottom:1px solid rgba(138,92,12,.4);padding-bottom:1px}
+.dc.off .lkst{font-size:10.5px;font-weight:700;color:var(--ink2);background:var(--line2);
+  border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dc.off .short{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.dc.off{grid-template-columns:auto minmax(0,1fr) auto auto}
+.phead{background:#241a17;color:#f6f2f1;padding:34px 0 96px}
+.phead .kick{font-size:11px;color:rgba(246,242,241,.45);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.phead .kick i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:inline-block}
+.phead h1{font-size:26px;color:#fff;margin-top:10px}
+.focal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;
+  margin-top:26px;border-top:1px solid rgba(246,242,241,.1);padding-top:26px}
+.f-fig b{display:block;font:700 56px/1 Arial;letter-spacing:-2px;color:#fff;font-variant-numeric:tabular-nums}
+.f-fig span{display:block;margin-top:11px;font-size:12.5px;font-weight:700;color:var(--gold)}
+.f-body .fk{display:block;font-size:11px;color:rgba(246,242,241,.5)}
+.f-body .ft{display:block;margin-top:6px;font-family:"UVArabic",Tahoma,sans-serif;font-size:26px;line-height:1.28;color:#fff}
+.f-body .fm{display:block;margin-top:10px;font-size:13px;color:rgba(246,242,241,.66)}
+.subrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 14px;margin-top:6px;
+  border:1px solid var(--line);border-radius:10px;background:var(--sand)}
+.subrow b{font-size:12.5px;font-weight:700}
+.subrow .st{margin-inline-start:auto}
+.f-pill{grid-column:2;justify-self:start;margin-top:16px;align-self:start;font-size:11px;font-weight:700;color:var(--gold);
+  border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:9px 17px;white-space:nowrap}
+@media (max-width:760px){
+  .phead{padding:26px 0 88px}
+  .phead h1{font-size:21px}
+  .focal{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:20px;margin-top:20px}
+  .f-body{order:1}
+  .f-fig{order:2}
+  .f-pill{order:3}
+  .f-fig b{font-size:40px}
+  .f-body .ft{font-size:21px}
+  .f-pill{justify-self:start}
+  .dgate{gap:12px;padding:14px 16px}
+  .dgate .gdl{white-space:normal}
+}
+.dan.unread .tx b::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--crimson);margin-inline-end:7px;vertical-align:middle}
+.dempty{font-size:10.5px;color:var(--muted);padding-top:13px;border-top:1px solid var(--line2);margin-top:2px}
+@media (max-width:1024px){
+  .drail{grid-template-columns:1.6fr repeat(2,minmax(0,1fr))}
+  .drail>a:nth-child(4){border-inline-start:0;padding-inline-start:0}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .dsheet .wrap{padding:34px 24px 46px}
+}
+@media (max-width:640px){
+  .dhero{padding:20px 0 84px}
+  .dhero h1{font-size:18px;margin-top:8px}
+  .drail{grid-template-columns:minmax(0,1fr);margin-top:18px}
+  .drail>a{border-inline-start:0;border-top:1px solid rgba(246,242,241,.1);padding:15px 0}
+  .drail>a:first-child{border-top:0;padding-top:0}
+  .drail>a:nth-child(4){padding-inline-start:0}
+  .dr-main .fig b{font-size:44px;letter-spacing:-1px}
+  .dr-main .fig span{font-size:11.5px}
+  .dr-main .k{margin-top:12px}
+  .dr-main .t{font-size:20px}
+  .dr-main .m{font-size:11.5px;margin-top:8px}
+  .dr-pill{margin-top:10px}
+  .dsheet{margin-top:-56px;border-radius:20px 20px 0 0}
+  .dsheet .wrap{padding:24px 16px 40px}
+  .dgrid{gap:26px}
+  .dc{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:13px 8px;margin:0 -8px;width:calc(100% + 16px)}
+  .dc .code{grid-row:1;grid-column:1}
+  .dc .nm{grid-row:1;grid-column:2}
+  .dc .pct{grid-row:1;grid-column:3}
+  .dc .bar{grid-row:2;grid-column:1/-1;margin-top:8px}
+  .dc.off{grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .dc.off .nm{grid-column:2}
+  .dstats{margin-top:26px;padding-top:14px}
+  .dstats div{min-width:calc(50% - 10px);padding-inline-start:14px;margin-bottom:12px}
+  .dstats div:nth-child(3){padding-inline-start:0;border-inline-start:0}
+  .dan{gap:10px}
+  .dan .dt{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="sys"><div class="wrap">
+  <div class="lock"><b>UniVerse<em>.</em></b><span>Learning Management System</span></div>
+  <div class="rt">
+    <span class="term latin">Term 1, 2026/2027</span>
+    <button class="bell" aria-label="Notifications, 5 unread">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <i>11</i></button>
+    <button class="who">
+      <span><b>Ahmed Mohamed El-Sherif</b>
+        <span class="id">2023413 · Computer Science</span></span>
+    </button>
+  </div>
+</div></div><nav class="lnav"><div class="wrap"><a href="#dash" data-tab="dash" class="on">Dashboard</a><a href="#courses" data-tab="courses">My courses</a><a href="#work" data-tab="work">Assignments</a><a href="#exams" data-tab="exams">Quizzes & exams</a><a href="#talk" data-tab="talk">Discussions<span class="bdg">5</span></a><a href="#grades" data-tab="grades">Grades</a><a href="#att" data-tab="att">Attendance</a><a href="#files" data-tab="files">Files</a></div></nav><main><section class="pnl on" id="p-dash" role="tabpanel">
+  <div class="dhero">
+    <div class="wrap">
+      <div class="kick"><bdi>Tuesday 8 December 2026</bdi><i></i><bdi>Term 1, 2026/2027</bdi><i></i><bdi>Week 12</bdi></div>
+      <h1>What is next for you</h1>
+      <div class="drail">
+        <a class="dr-main" href="#work" data-goto="work">
+          <span class="due-by">closes Thursday 10 December, 23:59</span>
+          <span class="fig"><b>23:59</b><span>in 2 days</span></span>
+          <span class="k">Quiz 3: Transformations</span>
+          <span class="t">Linear Algebra</span>
+          <span class="m"><span class="latin">MTH310</span> · Not started · two attempts allowed</span>
+          <span class="dr-pill">Open the quiz</span>
+        </a>
+        <a class="dr-cell" href="#work" data-goto="work">
+      <span class="d"><bdi class="latin">11</bdi> December<em>in 3 days</em></span>
+      <span class="t">Week 11 discussion</span>
+      <span class="m"><span class="latin">CS401</span> · Discussion</span>
+      <span class="st draft">Draft saved</span></a><a class="dr-cell" href="#work" data-goto="work">
+      <span class="d"><bdi class="latin">14</bdi> December<em>in 6 days</em></span>
+      <span class="t">Midterm exam</span>
+      <span class="m"><span class="latin">CS322</span> · 09:00 · Hall B210 · Seat 22</span>
+      <span class="st sched">Scheduled</span></a><a class="dr-cell" href="#work" data-goto="work">
+      <span class="d"><bdi class="latin">15</bdi> December<em>in 7 days</em></span>
+      <span class="t">Midterm exam</span>
+      <span class="m"><span class="latin">MTH310</span> · 11:30 · Hall C105 · Seat 07</span>
+      <span class="st sched">Scheduled</span></a><a class="dr-cell" href="#work" data-goto="work">
+      <span class="d"><bdi class="latin">16</bdi> December<em>in 8 days</em></span>
+      <span class="t">Peer review of the pitch</span>
+      <span class="m"><span class="latin">HUM302</span> · no weight</span>
+      <span class="st late">Not started</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="dsheet">
+    <div class="wrap">
+      <div class="dgate">
+        <span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        <p class="gs">The graduation project is locked; you are short <bdi class="latin fig">4</bdi> <span class="u">hours</span> of <bdi class="latin">100</bdi></p>
+        <span class="gdl">Summer registration closes <bdi>15 July 2027</bdi></span>
+        <a class="ggo" href="#courses" data-goto="courses">Find out how</a>
+      </div>
+      <div class="dgrid">
+        <div class="dsec">
+          <h3>My courses this term<small>5 courses · 14 hours</small></h3>
+          <button class="dc" data-course="CS401">
+      <span class="code">CS401</span>
+      <span class="nm"><b>Artificial Intelligence</b><span><span class="latin">B204 / AI-1</span> · last opened <bdi>yesterday</bdi></span></span>
+      <span class="bar"><i style="width:58%"></i></span>
+      <span class="pct">58%<em>3 new</em></span>
+    </button><button class="dc" data-course="CS315">
+      <span class="code">CS315</span>
+      <span class="nm"><b>Operating Systems</b><span><span class="latin">B204 / OS-1</span> · last opened <bdi>today</bdi></span></span>
+      <span class="bar"><i style="width:67%"></i></span>
+      <span class="pct">67%<em>1 new</em></span>
+    </button><button class="dc" data-course="CS322">
+      <span class="code">CS322</span>
+      <span class="nm"><b>Computer Networks</b><span><span class="latin">B210 / NET-2</span> · last opened <bdi>3 days ago</bdi></span></span>
+      <span class="bar"><i style="width:50%"></i></span>
+      <span class="pct">50%<em>5 new</em></span>
+    </button><button class="dc" data-course="MTH310">
+      <span class="code">MTH310</span>
+      <span class="nm"><b>Linear Algebra</b><span><span class="latin">C105 / MTH-1</span> · last opened <bdi>today</bdi></span></span>
+      <span class="bar"><i style="width:75%"></i></span>
+      <span class="pct">75%</span>
+    </button><button class="dc" data-course="HUM302">
+      <span class="code">HUM302</span>
+      <span class="nm"><b>Communication & Presentation Skills</b><span><span class="latin">A12 / HUM-1</span> · last opened <bdi>5 days ago</bdi></span></span>
+      <span class="bar"><i style="width:62%"></i></span>
+      <span class="pct">62%<em>2 new</em></span>
+    </button><div class="dc off">
+      <span class="code">CS490</span>
+      <span class="nm"><b>Graduation project</b></span>
+      <span class="lkst">Locked</span>
+      <span class="short">short <bdi class="latin">4</bdi> hours</span>
+    </div>
+        </div>
+        <div class="dsec">
+          <h3>Course announcements<small>3 new</small></h3>
+          <div class="dan unread"><span class="dt"><bdi>Today, 09:12</bdi></span>
+      <span class="tx"><b><span class="latin">CS322</span> · The midterm hall has moved to B210; your seat is unchanged.</b>
+      <span>Course coordinator</span></span></div><div class="dan unread"><span class="dt"><bdi>Yesterday, 16:40</bdi></span>
+      <span class="tx"><b><span class="latin">MTH310</span> · Assignment 3 marks are released; the marked scripts are in the course files.</b>
+      <span>Course coordinator</span></span></div><div class="dan"><span class="dt"><bdi>Yesterday, 11:05</bdi></span>
+      <span class="tx"><b><span class="latin">CS401</span> · Sunday's lecture moves to lab AI-1 instead of the hall.</b>
+      <span>Course coordinator</span></span></div><p class="dempty">No further announcements this week</p>
+        </div>
+      </div>
+      <div class="dstats">
+        <div><b class="latin">96</b><span>completed hours of <bdi class="latin">140</bdi></span></div>
+        <div><b class="latin">14/18</b><span>hours this term</span></div>
+        <div><b class="latin">3.32</b><span>cumulative GPA</span></div>
+        <div><b class="latin">98%</b><span>attendance <bdi class="latin">110/112</bdi></span></div>
+      </div>
+    </div>
+  </div>
+</section><section class="pnl" id="p-courses" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>Term 1, 2026/2027</bdi></div>
+    <h1>My courses</h1>
+    <div class="focal">
+      <div class="f-fig"><b class="latin">14</b><span>of 18 hours</span></div>
+      <div class="f-body">
+        <span class="fk">This term's load</span>
+        <span class="ft">5 courses registered, each with its section and room</span>
+        <span class="fm">The one course not registered is the graduation project.</span>
+      </div>
+      <a class="f-pill" href="#grades" data-goto="grades">See the grades</a>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>Registered courses</h3>
+      <div class="cgrid"><button class="cc" data-course="CS401">
+  <div class="top"><span class="code">CS401</span><span class="mt">3 hrs</span><span class="un latin">3</span></div>
+  <h4>Artificial Intelligence</h4>
+  <div class="mt"><span class="latin">B204 / AI-1</span></div>
+  <div class="bar"><i style="width:58%"></i></div>
+  <div class="ft"><span>Complete <b class="latin">7/12</b></span><span>58%</span></div>
+</button><button class="cc" data-course="CS315">
+  <div class="top"><span class="code">CS315</span><span class="mt">3 hrs</span><span class="un latin">1</span></div>
+  <h4>Operating Systems</h4>
+  <div class="mt"><span class="latin">B204 / OS-1</span></div>
+  <div class="bar"><i style="width:67%"></i></div>
+  <div class="ft"><span>Complete <b class="latin">8/12</b></span><span>67%</span></div>
+</button><button class="cc" data-course="CS322">
+  <div class="top"><span class="code">CS322</span><span class="mt">3 hrs</span><span class="un latin">5</span></div>
+  <h4>Computer Networks</h4>
+  <div class="mt"><span class="latin">B210 / NET-2</span></div>
+  <div class="bar"><i style="width:50%"></i></div>
+  <div class="ft"><span>Complete <b class="latin">6/12</b></span><span>50%</span></div>
+</button><button class="cc" data-course="MTH310">
+  <div class="top"><span class="code">MTH310</span><span class="mt">3 hrs</span></div>
+  <h4>Linear Algebra</h4>
+  <div class="mt"><span class="latin">C105 / MTH-1</span></div>
+  <div class="bar"><i style="width:75%"></i></div>
+  <div class="ft"><span>Complete <b class="latin">9/12</b></span><span>75%</span></div>
+</button><button class="cc" data-course="HUM302">
+  <div class="top"><span class="code">HUM302</span><span class="mt">2 hrs</span><span class="un latin">2</span></div>
+  <h4>Communication & Presentation Skills</h4>
+  <div class="mt"><span class="latin">A12 / HUM-1</span></div>
+  <div class="bar"><i style="width:62%"></i></div>
+  <div class="ft"><span>Complete <b class="latin">5/8</b></span><span>62%</span></div>
+</button><div class="cc off">
+  <div class="top"><span class="code">CS490</span><span class="mt">3 hrs</span><span class="lkst">Locked</span></div>
+  <h4>Graduation project</h4>
+  <div class="mt">short <bdi class="latin">4</bdi> hours</div>
+  <div class="rule-amber"></div>
+</div></div>
+      <p class="hint mt14">Pick a course to open its weeks and each item's state; pick it again to close it.</p>
+      <div class="cdet mt22" data-det="CS401" hidden>
+  <div class="cdh"><span class="code">CS401</span><b>Artificial Intelligence</b><span class="cdun">3</span>
+    <span class="mt"><span class="latin">B204 / AI-1</span> · 3 hrs · attendance <bdi class="latin">24/24</bdi></span></div>
+  <div class="bd tight"><div class="sec"><h5>Week 11</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Knowledge representation in agents</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Week 11 slides</b><span>2.4 MB</span></div>
+  <span class="k">File</span></div><div class="it"><span class="tick">✓</span>
+  <div class="nm"><b>Agent ethics</b><span>Open until 11 Dec</span></div>
+  <span class="k">Discussion</span></div></div><div class="sec"><h5>Week 10</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Inference search</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Mini project: decision agent</b><span>10 marks, 10/10</span></div>
+  <span class="k">Assignment</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Reading quiz: state representation</b><span>10/10, one attempt</span></div>
+  <span class="k">Quiz</span></div></div><div class="sec"><h5>Week 9</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Bayesian networks</b><span>Slides</span></div>
+  <span class="k">Lecture</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Reference paper: inference</b><span>890 KB</span></div>
+  <span class="k">File</span></div></div></div></div><div class="cdet mt22" data-det="CS315" hidden>
+  <div class="cdh"><span class="code">CS315</span><b>Operating Systems</b><span class="cdun">1</span>
+    <span class="mt"><span class="latin">B204 / OS-1</span> · 3 hrs · attendance <bdi class="latin">24/24</bdi></span></div>
+  <div class="bd tight"><div class="sec"><h5>Week 11</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Thread synchronisation</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it"><span class="tick">✓</span>
+  <div class="nm"><b>Lab notebook: synchronisation report</b><span>Submitted, awaiting marking</span></div>
+  <span class="k">Lab</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Lab 6 code</b><span>48 KB</span></div>
+  <span class="k">File</span></div></div><div class="sec"><h5>Week 10</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Memory management</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Assignment 2: Memory management</b><span>10 marks, 8/10</span></div>
+  <span class="k">Assignment</span></div></div></div></div><div class="cdet mt22" data-det="CS322" hidden>
+  <div class="cdh"><span class="code">CS322</span><b>Computer Networks</b><span class="cdun">5</span>
+    <span class="mt"><span class="latin">B210 / NET-2</span> · 3 hrs · attendance <bdi class="latin">23/24</bdi></span></div>
+  <div class="bd tight"><div class="sec"><h5>Week 11</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Advanced routing</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it"><span class="tick">✓</span>
+  <div class="nm"><b>Optional drill: packet analysis</b><span>Available until 18 Dec</span></div>
+  <span class="k">Drill</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Exam hall change</b><span>B210</span></div>
+  <span class="k">Notice</span></div></div><div class="sec"><h5>Week 10</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Transport protocols</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Lab network measurement</b><span>10 marks, 9/10</span></div>
+  <span class="k">Report</span></div></div></div></div><div class="cdet mt22" data-det="MTH310" hidden>
+  <div class="cdh"><span class="code">MTH310</span><b>Linear Algebra</b>
+    <span class="mt"><span class="latin">C105 / MTH-1</span> · 3 hrs · attendance <bdi class="latin">24/24</bdi></span></div>
+  <div class="bd tight"><div class="sec"><h5>Week 11</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Linear transformations</b><span>Slides + recording</span></div>
+  <span class="k">Lecture</span></div><div class="it"><span class="tick">✓</span>
+  <div class="nm"><b>Quiz 3: Transformations</b><span>Until 10 Dec, two attempts</span></div>
+  <span class="k">Quiz</span></div></div><div class="sec"><h5>Week 10</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Assignment 3: Linear transformations</b><span>10 marks, 8/10</span></div>
+  <span class="k">Assignment</span></div><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Assignment 2 solutions</b><span>310 KB</span></div>
+  <span class="k">File</span></div></div></div></div><div class="cdet mt22" data-det="HUM302" hidden>
+  <div class="cdh"><span class="code">HUM302</span><b>Communication & Presentation Skills</b><span class="cdun">2</span>
+    <span class="mt"><span class="latin">A12 / HUM-1</span> · 2 hrs · attendance <bdi class="latin">15/16</bdi></span></div>
+  <div class="bd tight"><div class="sec"><h5>Week 11</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Building an argument</b><span>Slides</span></div>
+  <span class="k">Lecture</span></div><div class="it"><span class="tick">✓</span>
+  <div class="nm"><b>Peer review of the final pitch</b><span>Until 16 Dec</span></div>
+  <span class="k">Review</span></div></div><div class="sec"><h5>Week 10</h5><div class="it done"><span class="tick">✓</span>
+  <div class="nm"><b>Final pitch</b><span>20 marks, 18/20</span></div>
+  <span class="k">Presentation</span></div></div></div></div>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-work" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>4 items open</bdi><i></i><bdi>14 items marked</bdi></div>
+    <h1>Assignments and open work</h1>
+    <div class="focal">
+      <div class="f-fig"><b>23:59</b><span>in 2 days</span></div>
+      <div class="f-body">
+        <span class="fk">MTH310 · Quiz 3</span>
+        <span class="ft">Transformations</span>
+        <span class="fm">closes Thursday 10 December · Diagnostic · Not started</span>
+      </div>
+      <a class="f-pill" href="#exams" data-goto="exams">Open the quiz</a>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>Open now<small>3 other items</small></h3>
+      <table><thead><tr><th>Code</th><th>Item</th>
+        <th>Due</th><th>Type</th><th>State</th></tr></thead>
+        <tbody><tr>
+  <td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Item"><b>Week 11 discussion: agent ethics</b><div class="hint">Discussion</div></td>
+  <td data-l="Due"><bdi class="latin">11 December 2026, 23:59</bdi><div class="hint">in 3 days</div></td>
+  <td data-l="Type">Participation</td>
+  <td data-l="State"><span class="st draft">Draft saved</span></td></tr><tr>
+  <td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Item"><b>Peer review of the final pitch</b><div class="hint">Peer review</div></td>
+  <td data-l="Due"><bdi class="latin">16 December 2026, 23:59</bdi><div class="hint">in 8 days</div></td>
+  <td data-l="Type">No weight</td>
+  <td data-l="State"><span class="st due">Not started</span></td></tr><tr>
+  <td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Item"><b>Optional drill: packet analysis</b><div class="hint">Optional drill</div></td>
+  <td data-l="Due"><bdi class="latin">18 December 2026</bdi><div class="hint">in 10 days</div></td>
+  <td data-l="Type">No weight</td>
+  <td data-l="State"><span class="st due">Not started</span></td></tr></tbody></table>
+      <div class="subrow"><span class="code">CS315</span>
+      <b>Lab notebook: synchronisation report</b>
+      <span class="hint">due <bdi>Sunday 13 December 2026</bdi></span>
+      <span class="st ok">Submitted</span></div>
+    </div>
+    <div class="dsec mt22">
+      <h3>Marked<small>14 items marked</small></h3>
+      <table><thead><tr><th>Code</th><th>Item</th><th>Type</th>
+        <th>Submitted on</th><th>Weight</th><th>Mark</th>
+        <th>State</th></tr></thead><tbody><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Item">Assignment 1: Knowledge representation</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">14 October 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>9</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Item">Assignment 2: Inference search</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">4 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Item">Mini project: decision agent</td>
+  <td data-l="Type">Project</td>
+  <td data-l="Submitted on" class="latin">2 December 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>10</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Item">Assignment 1: Process scheduling</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">18 October 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Item">Assignment 2: Memory management</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">8 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Item">Lab task: Thread synchronisation</td>
+  <td data-l="Type">Lab</td>
+  <td data-l="Submitted on" class="latin">29 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>9</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Item">Assignment 1: Protocol layers</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">20 October 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>9</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Item">Assignment 2: Routing</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">10 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Item">Report: Lab network measurement</td>
+  <td data-l="Type">Report</td>
+  <td data-l="Submitted on" class="latin">1 December 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>9</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Item">Assignment 1: Vector spaces</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">15 October 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Item">Assignment 2: Eigenvalues</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">5 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Item">Assignment 3: Linear transformations</td>
+  <td data-l="Type">Assignment</td>
+  <td data-l="Submitted on" class="latin">26 November 2026</td>
+  <td data-l="Weight" class="h">10</td>
+  <td data-l="Mark" class="h"><b>8</b>/10</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Item">Presentation 1: Audience analysis</td>
+  <td data-l="Type">Presentation</td>
+  <td data-l="Submitted on" class="latin">22 October 2026</td>
+  <td data-l="Weight" class="h">20</td>
+  <td data-l="Mark" class="h"><b>18</b>/20</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Item">Presentation 2: Final pitch</td>
+  <td data-l="Type">Presentation</td>
+  <td data-l="Submitted on" class="latin">3 December 2026</td>
+  <td data-l="Weight" class="h">20</td>
+  <td data-l="Mark" class="h"><b>18</b>/20</td>
+  <td data-l="State"><span class="st ok">Marked</span></td></tr></tbody></table>
+    </div>
+    <div class="dgrid mt22">
+      <div class="dsec">
+        <h3>Marking criteria: mini project<small>CS401 · 10 marks</small></h3>
+        <div class="gcard">
+          <div class="hd"><b>Rubric</b></div>
+          <div class="rw"><span>Agent design and decisions</span><span>3/3</span></div><div class="rw"><span>Code quality and structure</span><span>3/3</span></div><div class="rw"><span>Report: method and results</span><span>2/2</span></div><div class="rw"><span>Presentation and discussion</span><span>2/2</span></div>
+          <div class="rw sum"><span>Total</span><span>10/10</span></div>
+        </div>
+      </div>
+      <div class="dsec">
+        <h3>Submission and feedback<small>First attempt</small></h3>
+        <p class="hint">Submitted on 2 December 2026. The final mark is the sum of the rows.</p>
+        <div class="mt14" style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">File: <b class="latin">cs401-agent.zip</b> · <bdi class="latin">214</bdi> KB · attempt <b class="latin">1/1</b></span>
+        </div>
+        <p class="hint mt14">Marker's note: the design is clear and the report explains the accuracy-time trade-off. Add one edge-case test in the next piece of work.</p>
+      </div>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-exams" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>7 sittings</bdi><i></i><bdi>finals in January</bdi></div>
+    <h1>Quizzes and exams</h1>
+    <div class="focal">
+      <div class="f-fig"><b>09:00</b><span>in 6 days</span></div>
+      <div class="f-body">
+        <span class="fk">CS322 · Midterm exam</span>
+        <span class="ft">Computer Networks</span>
+        <span class="fm">Monday 14 December 2026 · hall <bdi class="latin">B210</bdi> · seat <bdi class="latin">22</bdi> · <bdi class="latin">180</bdi> minutes</span>
+      </div>
+    
+      <a class="f-pill" href="#courses" data-goto="courses">Open the course</a></div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>The rest of the sittings<small>6 sittings</small></h3>
+      <table><thead><tr><th>Code</th><th>Course</th><th>Type</th>
+        <th>Date</th><th>Time</th><th>Hall</th>
+        <th>Seat</th><th>Duration</th></tr></thead>
+        <tbody><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Course">Linear Algebra</td>
+  <td data-l="Type">Midterm exam</td>
+  <td data-l="Date"><bdi class="latin">Tuesday 15 December 2026</bdi></td>
+  <td data-l="Time" class="latin">11:30</td>
+  <td data-l="Hall" class="latin">C105</td>
+  <td data-l="Seat" class="latin">07</td>
+  <td data-l="Duration" class="h">180 min</td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Course">Artificial Intelligence</td>
+  <td data-l="Type">Final exam</td>
+  <td data-l="Date"><bdi class="latin">Sunday 10 January 2027</bdi></td>
+  <td data-l="Time" class="latin">09:00</td>
+  <td data-l="Hall" class="latin">B204</td>
+  <td data-l="Seat" class="latin">14</td>
+  <td data-l="Duration" class="h">180 min</td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Course">Operating Systems</td>
+  <td data-l="Type">Final exam</td>
+  <td data-l="Date"><bdi class="latin">Tuesday 12 January 2027</bdi></td>
+  <td data-l="Time" class="latin">09:00</td>
+  <td data-l="Hall" class="latin">B204</td>
+  <td data-l="Seat" class="latin">14</td>
+  <td data-l="Duration" class="h">180 min</td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Course">Computer Networks</td>
+  <td data-l="Type">Final exam</td>
+  <td data-l="Date"><bdi class="latin">Thursday 14 January 2027</bdi></td>
+  <td data-l="Time" class="latin">11:30</td>
+  <td data-l="Hall" class="latin">B210</td>
+  <td data-l="Seat" class="latin">22</td>
+  <td data-l="Duration" class="h">180 min</td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Course">Linear Algebra</td>
+  <td data-l="Type">Final exam</td>
+  <td data-l="Date"><bdi class="latin">Sunday 17 January 2027</bdi></td>
+  <td data-l="Time" class="latin">09:00</td>
+  <td data-l="Hall" class="latin">C105</td>
+  <td data-l="Seat" class="latin">07</td>
+  <td data-l="Duration" class="h">180 min</td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Course">Communication & Presentation Skills</td>
+  <td data-l="Type">Final exam</td>
+  <td data-l="Date"><bdi class="latin">Tuesday 19 January 2027</bdi></td>
+  <td data-l="Time" class="latin">11:30</td>
+  <td data-l="Hall" class="latin">A12</td>
+  <td data-l="Seat" class="latin">03</td>
+  <td data-l="Duration" class="h">120 min</td></tr></tbody></table>
+    </div>
+    <div class="dsec mt22">
+      <h3>An upcoming quiz</h3>
+      <div class="subrow"><span class="code">MTH310</span>
+      <b>Quiz 3: Transformations</b>
+      <span class="hint">closes <bdi>Thursday 10 December 2026, 23:59</bdi> · no hall; it opens at its time</span>
+      <span class="st due">Not started</span></div>
+    </div>
+    <div class="dsec mt22">
+      <h3>Past short quizzes<small>4 quizzes</small></h3>
+      <table><thead><tr><th>Code</th><th>Quiz</th>
+        <th>Date</th><th>Score</th><th>Attempts</th>
+        </tr></thead><tbody><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Quiz">Quiz 1: Matrices</td>
+  <td data-l="Date"><bdi class="latin">8 October 2026</bdi></td>
+  <td data-l="Score" class="h"><b>9</b>/10</td>
+  <td data-l="Attempts" class="h">1/2</td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Quiz">Quiz 2: Spaces</td>
+  <td data-l="Date"><bdi class="latin">12 November 2026</bdi></td>
+  <td data-l="Score" class="h"><b>8</b>/10</td>
+  <td data-l="Attempts" class="h">1/2</td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Quiz">Diagnostic quiz: protocols</td>
+  <td data-l="Date"><bdi class="latin">6 October 2026</bdi></td>
+  <td data-l="Score" class="h"><b>7</b>/10</td>
+  <td data-l="Attempts" class="h">2/2</td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Quiz">Reading quiz: state representation</td>
+  <td data-l="Date"><bdi class="latin">21 October 2026</bdi></td>
+  <td data-l="Score" class="h"><b>10</b>/10</td>
+  <td data-l="Attempts" class="h">1/3</td></tr></tbody></table>
+      <p class="hint mt14">An exam opens at its scheduled time only; an attempt counts when it is saved.</p>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-talk" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>4 threads</bdi></div>
+    <h1>Discussions</h1>
+    <div class="focal">
+      <div class="f-fig"><b class="latin">5</b><span>unread replies</span></div>
+      <div class="f-body">
+        <span class="fk"><span class="latin">CS322</span> · Question on routing drill 4</span>
+        <span class="ft">last activity 2 hours ago</span>
+        <span class="fm">2 of them are in this thread.</span>
+      </div>
+      <a class="f-pill" href="#courses" data-goto="courses">Open the course</a>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>Threads</h3>
+      <table><thead><tr><th>Code</th><th>Thread</th>
+        <th>Replies</th><th>Last activity</th><th>Unread</th>
+        </tr></thead><tbody><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Thread"><b>Question on routing drill 4</b></td>
+  <td data-l="Replies" class="h latin">3</td>
+  <td data-l="Last activity">2 hours ago</td>
+  <td data-l="Unread"><span class="un latin">2</span></td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Thread"><span class="st draft">Pinned</span> <b>Debate: can agent output be trusted?</b></td>
+  <td data-l="Replies" class="h latin">11</td>
+  <td data-l="Last activity">yesterday</td>
+  <td data-l="Unread"><span class="un latin">3</span></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Thread"><b>Thread synchronisation issue</b></td>
+  <td data-l="Replies" class="h latin">4</td>
+  <td data-l="Last activity">3 days ago</td>
+  <td data-l="Unread"><span class="hint">—</span></td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Thread"><b>Notes on the final pitch</b></td>
+  <td data-l="Replies" class="h latin">2</td>
+  <td data-l="Last activity">4 days ago</td>
+  <td data-l="Unread"><span class="hint">—</span></td></tr></tbody></table>
+    </div>
+    <div class="dsec mt22">
+      <h3>Open thread<small>3 replies</small></h3>
+      <div class="li"><span class="dot" style="background:var(--crimson)"></span>
+  <div class="tx"><b>You</b><p>In routing drill 4, step 3 returns an empty routing table after recomputation. Is that intended?</p><div class="mt">Today, 08:40</div></div></div><div class="li"><span class="dot" style="background:var(--line)"></span>
+  <div class="tx"><b>Course coordinator</b><p>No. The drill assumes the default route stays when the primary fails; the description has been amended and the file will be updated today.</p><div class="mt">Today, 10:05</div></div></div><div class="li"><span class="dot" style="background:var(--line)"></span>
+  <div class="tx"><b>A classmate</b><p>I hit the same thing; the workaround is to enter the default route by hand at step 4.</p><div class="mt">Today, 11:20</div></div></div>
+      <div class="mt14" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="chip" style="flex:1;min-width:220px;color:var(--muted)">Write a reply to the thread</span>
+        <button class="btn btn-fill" disabled>Post</button>
+      </div>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-grades" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>cumulative GPA 3.32</bdi><i></i>
+      <bdi>Term 1, 2026/2027</bdi></div>
+    <h1>Grades</h1>
+    <div class="focal">
+      <div class="f-fig"><b class="latin">138/160</b><span>coursework</span></div>
+      <div class="f-body">
+        <span class="fk">Sum of the five courses</span>
+        <span class="fm">Midterm marks are in for 3 of 5; the final is pending in all five.</span>
+      </div>
+      <a class="f-pill" href="#work" data-goto="work">Open the assignments</a>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>This term's marks</h3>
+      <table><thead><tr><th>Code</th><th>Course</th>
+        <th>Coursework</th><th>Midterm</th>
+        <th>Final</th><th>Total</th></tr></thead>
+        <tbody><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Course">Artificial Intelligence</td>
+  <td data-l="Coursework" class="h latin">27/30</td>
+  <td data-l="Midterm" class="h"><span class="latin">17/20</span></td>
+  <td data-l="Final" class="h"><span class="hint">Pending</span></td>
+  <td data-l="Total" class="h"><b class="latin">44/50</b></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Course">Operating Systems</td>
+  <td data-l="Coursework" class="h latin">25/30</td>
+  <td data-l="Midterm" class="h"><span class="latin">15/20</span></td>
+  <td data-l="Final" class="h"><span class="hint">Pending</span></td>
+  <td data-l="Total" class="h"><b class="latin">40/50</b></td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Course">Computer Networks</td>
+  <td data-l="Coursework" class="h latin">26/30</td>
+  <td data-l="Midterm" class="h"><span class="hint">Not entered</span></td>
+  <td data-l="Final" class="h"><span class="hint">Pending</span></td>
+  <td data-l="Total" class="h"><b class="latin">26/30</b></td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Course">Linear Algebra</td>
+  <td data-l="Coursework" class="h latin">24/30</td>
+  <td data-l="Midterm" class="h"><span class="hint">Not entered</span></td>
+  <td data-l="Final" class="h"><span class="hint">Pending</span></td>
+  <td data-l="Total" class="h"><b class="latin">24/30</b></td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Course">Communication & Presentation Skills</td>
+  <td data-l="Coursework" class="h latin">36/40</td>
+  <td data-l="Midterm" class="h"><span class="latin">15/20</span></td>
+  <td data-l="Final" class="h"><span class="hint">Pending</span></td>
+  <td data-l="Total" class="h"><b class="latin">51/60</b></td></tr></tbody></table>
+      <p class="hint mt14">The 3.32 cumulative GPA covers earlier terms; it is not this term's average.</p>
+    </div>
+    <div class="dsec mt22">
+      <h3>Coursework breakdown<small>the items sum to the coursework column</small></h3>
+      <div class="gb"><div class="gcard"><div class="hd"><span class="code">CS401</span><b>Coursework</b></div><div class="rw"><span>Assignment 1: Knowledge representation</span><span class="latin">9/10</span></div><div class="rw"><span>Assignment 2: Inference search</span><span class="latin">8/10</span></div><div class="rw"><span>Mini project: decision agent</span><span class="latin">10/10</span></div>
+  <div class="rw sum"><span>Sum of the items</span><span class="latin">27/30</span></div></div><div class="gcard"><div class="hd"><span class="code">CS315</span><b>Coursework</b></div><div class="rw"><span>Assignment 1: Process scheduling</span><span class="latin">8/10</span></div><div class="rw"><span>Assignment 2: Memory management</span><span class="latin">8/10</span></div><div class="rw"><span>Lab task: Thread synchronisation</span><span class="latin">9/10</span></div>
+  <div class="rw sum"><span>Sum of the items</span><span class="latin">25/30</span></div></div><div class="gcard"><div class="hd"><span class="code">CS322</span><b>Coursework</b></div><div class="rw"><span>Assignment 1: Protocol layers</span><span class="latin">9/10</span></div><div class="rw"><span>Assignment 2: Routing</span><span class="latin">8/10</span></div><div class="rw"><span>Report: Lab network measurement</span><span class="latin">9/10</span></div>
+  <div class="rw sum"><span>Sum of the items</span><span class="latin">26/30</span></div></div><div class="gcard"><div class="hd"><span class="code">MTH310</span><b>Coursework</b></div><div class="rw"><span>Assignment 1: Vector spaces</span><span class="latin">8/10</span></div><div class="rw"><span>Assignment 2: Eigenvalues</span><span class="latin">8/10</span></div><div class="rw"><span>Assignment 3: Linear transformations</span><span class="latin">8/10</span></div>
+  <div class="rw sum"><span>Sum of the items</span><span class="latin">24/30</span></div></div><div class="gcard"><div class="hd"><span class="code">HUM302</span><b>Coursework</b></div><div class="rw"><span>Presentation 1: Audience analysis</span><span class="latin">18/20</span></div><div class="rw"><span>Presentation 2: Final pitch</span><span class="latin">18/20</span></div>
+  <div class="rw sum"><span>Sum of the items</span><span class="latin">36/40</span></div></div></div>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-att" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>5 courses</bdi><i></i>
+      <bdi>Term 1, 2026/2027</bdi></div>
+    <h1>Attendance</h1>
+    <div class="focal">
+      <div class="f-fig"><b class="latin">98%</b><span>of 112 lectures</span></div>
+      <div class="f-body">
+        <span class="fk">Attendance this term</span>
+        <span class="ft">110 of 112 lectures</span>
+        <span class="fm">two absences in 112 lectures; no course is over its allowed limit.</span>
+      </div>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>Lectures by course<small>the allowed limit is a quarter of a course's lectures</small></h3>
+      <table><thead><tr><th>Code</th><th>Course</th>
+        <th>Lectures</th><th>Attended</th><th>Absent</th>
+        <th>Rate</th><th>Allowed</th></tr></thead>
+        <tbody><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="Course">Artificial Intelligence</td>
+  <td data-l="Lectures" class="h latin">24</td>
+  <td data-l="Attended" class="h latin">24</td>
+  <td data-l="Absent" class="h latin">0</td>
+  <td data-l="Rate" class="h latin">100%</td>
+  <td data-l="Allowed" class="h latin">6</td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="Course">Operating Systems</td>
+  <td data-l="Lectures" class="h latin">24</td>
+  <td data-l="Attended" class="h latin">24</td>
+  <td data-l="Absent" class="h latin">0</td>
+  <td data-l="Rate" class="h latin">100%</td>
+  <td data-l="Allowed" class="h latin">6</td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Course">Computer Networks</td>
+  <td data-l="Lectures" class="h latin">24</td>
+  <td data-l="Attended" class="h latin">23</td>
+  <td data-l="Absent" class="h latin">1</td>
+  <td data-l="Rate" class="h latin">96%</td>
+  <td data-l="Allowed" class="h latin">6</td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="Course">Linear Algebra</td>
+  <td data-l="Lectures" class="h latin">24</td>
+  <td data-l="Attended" class="h latin">24</td>
+  <td data-l="Absent" class="h latin">0</td>
+  <td data-l="Rate" class="h latin">100%</td>
+  <td data-l="Allowed" class="h latin">6</td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Course">Communication & Presentation Skills</td>
+  <td data-l="Lectures" class="h latin">16</td>
+  <td data-l="Attended" class="h latin">15</td>
+  <td data-l="Absent" class="h latin">1</td>
+  <td data-l="Rate" class="h latin">94%</td>
+  <td data-l="Allowed" class="h latin">4</td></tr></tbody></table>
+    </div>
+    <div class="dsec mt22">
+      <h3>Recorded absences<small>2 of 112 lectures</small></h3>
+      <table><thead><tr><th>Code</th><th>Course</th>
+        <th>Date</th><th>Type</th></tr></thead>
+        <tbody><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="Course">Computer Networks</td>
+  <td data-l="Date"><bdi>Tuesday 17 November 2026</bdi> · <bdi class="latin">09:00</bdi></td>
+  <td data-l="Type">lecture</td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="Course">Communication & Presentation Skills</td>
+  <td data-l="Date"><bdi>Tuesday 27 October 2026</bdi> · <bdi class="latin">11:30</bdi></td>
+  <td data-l="Type">lecture</td></tr></tbody></table>
+    </div>
+  </div></div>
+</section><section class="pnl" id="p-files" role="tabpanel">
+  <div class="phead"><div class="wrap">
+    <div class="kick"><bdi>last added 7 December 2026</bdi></div>
+    <h1>Course files</h1>
+    <div class="focal">
+      <div class="f-fig"><b class="latin">6</b><span>files</span></div>
+      <div class="f-body">
+        <span class="fk">across 5 courses</span>
+        <span class="ft"><span class="latin">CS401</span> · Week 11 slides</span>
+      </div>
+      <a class="f-pill" href="#courses" data-goto="courses">Open the courses</a>
+    </div>
+  </div></div>
+  <div class="dsheet"><div class="wrap">
+    <div class="dsec">
+      <h3>Files</h3>
+      <table><thead><tr><th>Code</th><th>File</th>
+        <th>Type</th><th>Size</th><th>Added</th><th></th>
+        </tr></thead><tbody><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="File"><b>Week 11 slides</b></td>
+  <td data-l="Type"><span class="st draft">PDF</span></td>
+  <td data-l="Size" class="h latin">2.4 MB</td>
+  <td data-l="Added"><bdi>7 December 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="CS401">Open the course</a></td></tr><tr><td data-l="Code"><span class="code">CS401</span></td>
+  <td data-l="File"><b>Reference paper: inference</b></td>
+  <td data-l="Type"><span class="st draft">PDF</span></td>
+  <td data-l="Size" class="h latin">890 KB</td>
+  <td data-l="Added"><bdi>30 November 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="CS401">Open the course</a></td></tr><tr><td data-l="Code"><span class="code">CS315</span></td>
+  <td data-l="File"><b>Lab 6 code</b></td>
+  <td data-l="Type"><span class="st draft">ZIP</span></td>
+  <td data-l="Size" class="h latin">48 KB</td>
+  <td data-l="Added"><bdi>6 December 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="CS315">Open the course</a></td></tr><tr><td data-l="Code"><span class="code">CS322</span></td>
+  <td data-l="File"><b>Packet capture for analysis</b></td>
+  <td data-l="Type"><span class="st draft">PCAP</span></td>
+  <td data-l="Size" class="h latin">3.1 MB</td>
+  <td data-l="Added"><bdi>5 December 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="CS322">Open the course</a></td></tr><tr><td data-l="Code"><span class="code">MTH310</span></td>
+  <td data-l="File"><b>Assignment 2 solutions</b></td>
+  <td data-l="Type"><span class="st draft">PDF</span></td>
+  <td data-l="Size" class="h latin">310 KB</td>
+  <td data-l="Added"><bdi>28 November 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="MTH310">Open the course</a></td></tr><tr><td data-l="Code"><span class="code">HUM302</span></td>
+  <td data-l="File"><b>Peer review form</b></td>
+  <td data-l="Type"><span class="st draft">DOCX</span></td>
+  <td data-l="Size" class="h latin">72 KB</td>
+  <td data-l="Added"><bdi>2 December 2026</bdi></td>
+  <td><a class="btn btn-line" href="#courses" data-opencourse="HUM302">Open the course</a></td></tr></tbody></table>
+    </div>
+  </div></div>
+</section></main><div class="sfoot"><div class="wrap">
+  <span>UniVerse University · Learning Management System</span>
+  <div class="rt">
+    <a href="../index.html" target="_blank" rel="noopener">Main site</a>
+    <a href="../contact.html" target="_blank" rel="noopener">Contact support</a>
+    <a href="../legal.html" target="_blank" rel="noopener">Acceptable use</a>
+    <a class="chip" href="../lms.html" hreflang="ar" lang="ar" onclick="try{localStorage.setItem('uv_lang','ar')}catch(e){}">العربية</a>
+  </div>
+</div></div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.lnav a[data-tab]'));
+  var panels=[].slice.call(document.querySelectorAll('.pnl'));
+  function show(key){
+    var found=false;
+    panels.forEach(function(p){var on=p.id==='p-'+key;p.classList.toggle('on',on);if(on)found=true;});
+    if(!found){panels[0].classList.add('on');key='dash';}
+    tabs.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-tab')===key);});
+    return key;
+  }
+  function go(key){
+    show(key);
+    try{history.replaceState(null,'','#'+key);}catch(e){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-tab'));});});
+  [].slice.call(document.querySelectorAll('[data-goto]')).forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();go(el.getAttribute('data-goto'));});
+  });
+  var cards=[].slice.call(document.querySelectorAll('[data-course]'));
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){
+      var code=c.getAttribute('data-course');
+      var target=document.querySelector('.cdet[data-det="'+code+'"]');
+      if(!target)return;
+      show('courses');
+      var open=!target.hidden;
+      [].slice.call(document.querySelectorAll('.cdet')).forEach(function(d){d.hidden=true;});
+      target.hidden=open;
+      if(!open)target.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-opencourse]')).forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      var code=el.getAttribute('data-opencourse');
+      var target=document.querySelector('.cdet[data-det="'+code+'"]');
+      show('courses');
+      if(!target)return;
+      [].slice.call(document.querySelectorAll('.cdet')).forEach(function(d){d.hidden=true;});
+      target.hidden=false;
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  var k=(location.hash||'').replace('#','');
+  if(k)show(k);
+})();
+</script>
+<script id="srch-go-fix">document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".srch-go"):null;if(b){e.preventDefault();var i=document.querySelector(".srch-in");var v=i&&i.value?i.value.trim():"";if(v)location.href="search.html?q="+encodeURIComponent(v);}},true);document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target;if(t&&t.classList&&t.classList.contains("srch-in")&&t.value.trim()){e.preventDefault();location.href="search.html?q="+encodeURIComponent(t.value.trim());}},true);</script>
+</body></html>
